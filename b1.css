@@ -176,9 +176,9 @@ h1.editor-content {
   margin-right: auto;
 }
 
-/* Footer nav heading colors */
-nav[role="navigation"] > .h5,
-nav[role="navigation"] > .h4 {
+/* Footer column titles. 0.31 nests .h4 inside the accordion button. */
+footer nav[role="navigation"] .h4,
+footer nav[role="navigation"] .h5 {
   color: var(--footer-links);
 }
 
