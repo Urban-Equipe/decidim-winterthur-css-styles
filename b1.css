@@ -877,6 +877,7 @@ footer .main-footer {
 .card__list {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: .625rem;
   overflow: hidden;
   position: relative;
@@ -921,6 +922,9 @@ a.card__list:hover {
 
 .card__list-content {
   padding: 0.5rem 1rem;
+  width: 100%;
+  text-align: left;
+  align-items: stretch;
 }
 
 /* List cards with thumbnail (blogs, meetings, proposals, …).
@@ -961,15 +965,34 @@ a.card__list:hover {
 }
 
 .card__list-list .card__proposals-item .card__list {
-  align-items: flex-start;
+  align-items: stretch;
+}
+
+/* Decidim 0.31 uses md:flex-row on .card__list. Without a thumbnail that
+   leaves a shrink-wrapped content column; keep a full-width column so the
+   title stays left-aligned with metadata. */
+@media (min-width: 768px) {
+  .card__list:not(:has(.card__list-image)):not(.card__calendar-list__reset):not(:has(> .accountability__progress)) {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 a .card__list-title {
   color: var(--card-title-color);
 }
 
-.card__list-title {
+.card__list-title,
+.h4.card__list-title,
+a .card__list-title {
   font-family: var(--font-family);
+  text-align: left;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  -webkit-box-align: start;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 /* ================================================================
